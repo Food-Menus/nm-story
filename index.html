@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نسمة & محمود | دعوة خطوبة خاصة</title>
+    <title>خطوبة نسمة & محمود | دعوة خاصة</title>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -489,22 +489,68 @@
             background: linear-gradient(135deg, #25D366, #128C7E);
             color: #FFF;
             border: none;
-            padding: 14px 32px;
+            padding: 12px 26px;
             border-radius: 50px;
             font-family: 'Cairo', sans-serif;
-            font-size: 1.05rem;
-            font-weight: 700;
+            font-size: 0.98rem;
+            font-weight: 600;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             box-shadow: 0 8px 20px rgba(37, 211, 102, 0.25);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            transition: transform 0.25s ease;
         }
 
         .btn-whatsapp:hover {
             transform: translateY(-2px);
-            box-shadow: 0 12px 25px rgba(37, 211, 102, 0.35);
+        }
+
+        /* Guestbook Display */
+        .wishes-list {
+            margin-top: 35px;
+            display: grid;
+            gap: 14px;
+            text-align: right;
+            max-height: 360px;
+            overflow-y: auto;
+            padding-left: 5px;
+        }
+
+        .wish-bubble {
+            background: var(--beige-light);
+            border-right: 4px solid var(--gold-main);
+            padding: 16px 20px;
+            border-radius: 16px;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .wish-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .wish-author {
+            font-weight: 700;
+            color: var(--gold-dark);
+            font-size: 1rem;
+        }
+
+        .wish-status {
+            font-size: 0.78rem;
+            background: #FFF;
+            padding: 2px 10px;
+            border-radius: 20px;
+            color: var(--text-muted);
+            border: 1px solid rgba(197, 160, 89, 0.3);
+        }
+
+        .wish-body {
+            font-size: 0.98rem;
+            color: var(--text-dark);
+            line-height: 1.6;
         }
 
         /* ================= FLOATING MUSIC CONTROL ================= */
@@ -525,37 +571,35 @@
             color: var(--gold-dark);
             font-weight: 600;
             font-size: 0.9rem;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.2s ease;
         }
 
         .music-control:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 28px rgba(197, 160, 89, 0.25);
+            transform: scale(1.05);
         }
 
         .equalizer {
             display: flex;
             align-items: flex-end;
-            gap: 2.5px;
-            height: 15px;
+            gap: 2px;
+            height: 14px;
         }
 
         .equalizer span {
             width: 3px;
             background: var(--gold-main);
             border-radius: 2px;
-            height: 5px;
+            height: 4px;
             transition: height 0.2s;
         }
 
         .music-playing .equalizer span:nth-child(1) { animation: eq 0.7s infinite alternate; }
         .music-playing .equalizer span:nth-child(2) { animation: eq 0.5s infinite alternate 0.2s; }
         .music-playing .equalizer span:nth-child(3) { animation: eq 0.8s infinite alternate 0.1s; }
-        .music-playing .equalizer span:nth-child(4) { animation: eq 0.6s infinite alternate 0.3s; }
 
         @keyframes eq {
             from { height: 4px; }
-            to { height: 15px; }
+            to { height: 14px; }
         }
 
         /* ================= TOAST NOTIFICATION ================= */
@@ -588,6 +632,11 @@
             font-size: 0.95rem;
         }
 
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
         @media (max-width: 600px) {
             .countdown-grid { gap: 8px; }
             .time-num { font-size: 1.45rem; }
@@ -597,11 +646,6 @@
     </style>
 </head>
 <body>
-
-    <!-- Background Love Story Audio Element (with fallback romantic piano synthesizer) -->
-    <audio id="love-story-audio" loop preload="auto" crossorigin="anonymous">
-        <source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9e/Taylor_Swift_-_Love_Story_%28instrumental%29.ogg/Taylor_Swift_-_Love_Story_%28instrumental%29.ogg.mp3" type="audio/mpeg">
-    </audio>
 
     <!-- Floating Gold Dust Canvas -->
     <canvas id="particles-canvas"></canvas>
@@ -716,20 +760,20 @@
             </p>
         </section>
 
-        <!-- 5. WHATSAPP WISHES & RSVP -->
+        <!-- 5. GUESTBOOK & WHATSAPP WISHES -->
         <section class="card-section reveal">
             <div class="section-icon">
-                <i class="fa-brands fa-whatsapp"></i>
+                <i class="fa-solid fa-envelope-open-text"></i>
             </div>
             <h2 class="section-heading">سيبلنا كلمة حلوة وأكّد حضورك</h2>
             <div class="divider-ornament">
                 <span></span><i class="fa-solid fa-feather-pointed"></i><span></span>
             </div>
             <p style="color: var(--text-muted); margin-bottom: 25px;">
-                اكتب اسمك ودعوة حلوة لنسمة ومحمود، وابعتها مباشرة على الواتساب عشان تفرحهم وتأكد تشريفك لينا
+                اكتب دعوة حلوة لنسمة ومحمود تفضل ذكرى في الصفحة، أو ابعتها مباشرة على الواتساب
             </p>
 
-            <form class="wishes-form" onsubmit="sendWhatsApp(event)">
+            <form class="wishes-form" id="wish-form" onsubmit="saveWish(event)">
                 <div class="input-group">
                     <label for="guest-name">الاسم الكريم</label>
                     <input type="text" id="guest-name" placeholder="اكتب اسمك هنا..." required>
@@ -738,8 +782,8 @@
                 <div class="input-group">
                     <label for="attendance-status">تشريفك لينا</label>
                     <select id="attendance-status">
-                        <option value="هكون موجود بإذن الله وأفرح معاكم 🎉">هكون موجود بإذن الله وأفرح معاكم 🎉</option>
-                        <option value="بعتذر لظروف خارجة عن إرادتي وقلبي معاكم ❤️">بعتذر لظروف خارجة عن إرادتي وقلبي معاكم ❤️</option>
+                        <option value="هكون موجود بإذن الله 🎉">هكون موجود بإذن الله وأفرح معاكم 🎉</option>
+                        <option value="بعتذر لظروف وقلبي معاكم ❤️">بعتذر لظروف خارجة عن إرادتي وقلبي معاكم ❤️</option>
                     </select>
                 </div>
 
@@ -749,11 +793,26 @@
                 </div>
 
                 <div class="form-actions">
-                    <button type="submit" class="btn-whatsapp">
-                        <i class="fa-brands fa-whatsapp" style="font-size: 1.25rem;"></i> ابعت التهنئة وتأكيد الحضور واتساب
+                    <button type="submit" class="btn-gold">
+                        <i class="fa-solid fa-paper-plane"></i> احفظ في دفتر الذكريات
+                    </button>
+                    <button type="button" class="btn-whatsapp" onclick="sendWhatsApp()">
+                        <i class="fa-brands fa-whatsapp"></i> ابعتها واتساب
                     </button>
                 </div>
             </form>
+
+            <!-- Saved Wishes Wall -->
+            <div class="wishes-list" id="wishes-list">
+                <!-- Default sample wish -->
+                <div class="wish-bubble">
+                    <div class="wish-header">
+                        <span class="wish-author">عائلة العروسين 💛</span>
+                        <span class="wish-status">مستنيينكم تنورونا</span>
+                    </div>
+                    <p class="wish-body">ألف مبروك يا نسمة ومحمود، ربنا يجعل أيامكم كلها فرح وسعادة وهنا ويتمم لكم على ألف خير يا رب.</p>
+                </div>
+            </div>
         </section>
 
         <footer>
@@ -764,174 +823,71 @@
     <!-- Floating Music Toggle -->
     <div class="music-control" id="music-btn" onclick="toggleMusic()">
         <div class="equalizer">
-            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span>
         </div>
-        <span id="music-text">Love Story</span>
+        <span id="music-text">موسيقى هادئة</span>
     </div>
 
     <!-- Toast Notification -->
     <div class="toast" id="toast"></div>
 
     <script>
-        /* ================= 1. LOVE STORY MUSIC ENGINE ================= */
+        /* ================= 1. SOFT AMBIENT ROMANTIC CHIME (WEB AUDIO API) ================= */
         let audioCtx;
         let isPlaying = false;
         let melodyInterval;
-        let noteIndex = 0;
-        let usingHtmlAudio = false;
-        const htmlAudio = document.getElementById('love-story-audio');
 
-        // "Love Story" Chorus Melody Notes (C Major / F-G-Am-C progression)
-        const loveStoryNotes = [
-            { freq: 329.63, dur: 0.45 }, // E4 ("Mar-ry")
-            { freq: 293.66, dur: 0.45 }, // D4 ("me")
-            { freq: 261.63, dur: 0.90 }, // C4 ("Ju-liet")
-            { freq: 261.63, dur: 0.35 }, // C4 ("you'll")
-            { freq: 293.66, dur: 0.35 }, // D4 ("ne-ver")
-            { freq: 329.63, dur: 0.35 }, // E4 ("have")
-            { freq: 293.66, dur: 0.35 }, // D4 ("to")
-            { freq: 261.63, dur: 0.35 }, // C4 ("be")
-            { freq: 293.66, dur: 0.45 }, // D4 ("a-")
-            { freq: 261.63, dur: 0.90 }, // C4 ("lone")
-
-            { freq: 261.63, dur: 0.35 }, // C4 ("I")
-            { freq: 329.63, dur: 0.45 }, // E4 ("love")
-            { freq: 293.66, dur: 0.45 }, // D4 ("you")
-            { freq: 261.63, dur: 0.90 }, // C4 ("and")
-            { freq: 261.63, dur: 0.35 }, // C4 ("that's")
-            { freq: 293.66, dur: 0.35 }, // D4 ("all")
-            { freq: 329.63, dur: 0.35 }, // E4 ("I")
-            { freq: 293.66, dur: 0.35 }, // D4 ("real-")
-            { freq: 261.63, dur: 0.35 }, // C4 ("ly")
-            { freq: 293.66, dur: 0.45 }, // D4 ("know")
-            { freq: 261.63, dur: 1.00 }, // C4
-
-            { freq: 392.00, dur: 0.45 }, // G4 ("I")
-            { freq: 329.63, dur: 0.45 }, // E4 ("talked")
-            { freq: 293.66, dur: 0.45 }, // D4 ("to")
-            { freq: 261.63, dur: 0.90 }, // C4 ("your dad")
-            { freq: 261.63, dur: 0.35 }, // C4 ("go")
-            { freq: 293.66, dur: 0.35 }, // D4 ("pick")
-            { freq: 329.63, dur: 0.35 }, // E4 ("out")
-            { freq: 293.66, dur: 0.35 }, // D4 ("a")
-            { freq: 261.63, dur: 0.35 }, // C4 ("white")
-            { freq: 293.66, dur: 0.90 }, // D4 ("dress")
-
-            { freq: 261.63, dur: 0.35 }, // C4 ("It's a")
-            { freq: 329.63, dur: 0.45 }, // E4 ("love")
-            { freq: 293.66, dur: 0.45 }, // D4 ("sto-")
-            { freq: 261.63, dur: 0.90 }, // C4 ("ry")
-            { freq: 293.66, dur: 0.45 }, // D4 ("ba-")
-            { freq: 329.63, dur: 0.45 }, // E4 ("by")
-            { freq: 293.66, dur: 0.45 }, // D4 ("just")
-            { freq: 261.63, dur: 0.45 }, // C4 ("say")
-            { freq: 261.63, dur: 1.20 }  // C4 ("yes")
-        ];
-
-        function playRomanticPianoNote(freq, duration) {
-            if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-
-            const now = audioCtx.currentTime;
-            
-            const osc1 = audioCtx.createOscillator();
-            const osc2 = audioCtx.createOscillator();
+        function playRomanticNote(freq, duration) {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
-
-            osc1.type = 'sine';
-            osc2.type = 'triangle';
-            osc1.frequency.setValueAtTime(freq, now);
-            osc2.frequency.setValueAtTime(freq * 2, now);
-
-            gain.gain.setValueAtTime(0.001, now);
-            gain.gain.exponentialRampToValueAtTime(0.08, now + 0.04);
-            gain.gain.exponentialRampToValueAtTime(0.0008, now + duration + 0.6);
-
-            const harmonicGain = audioCtx.createGain();
-            harmonicGain.gain.setValueAtTime(0.18, now);
-
-            osc1.connect(gain);
-            osc2.connect(harmonicGain);
-            harmonicGain.connect(gain);
-            gain.connect(audioCtx.destination);
-
-            osc1.start(now);
-            osc2.start(now);
-            osc1.stop(now + duration + 0.65);
-            osc2.stop(now + duration + 0.65);
-        }
-
-        function startMelodyLoop() {
-            if (melodyInterval) clearTimeout(melodyInterval);
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
             
-            function playNext() {
-                if (!isPlaying || usingHtmlAudio) return;
-                const current = loveStoryNotes[noteIndex];
-                playRomanticPianoNote(current.freq, current.dur);
-                
-                noteIndex = (noteIndex + 1) % loveStoryNotes.length;
-                melodyInterval = setTimeout(playNext, current.dur * 1000);
-            }
-            playNext();
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.1);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
         }
 
-        function startMusic() {
+        function startAmbientMusic() {
             if (isPlaying) return;
             isPlaying = true;
-            updateMusicUI(true);
+            document.getElementById('music-btn').classList.add('music-playing');
+            document.getElementById('music-text').innerText = 'إيقاف الموسيقى';
 
-            htmlAudio.volume = 0.45;
-            const playPromise = htmlAudio.play();
-
-            if (playPromise !== undefined) {
-                playPromise.then(() => {
-                    usingHtmlAudio = true;
-                }).catch(() => {
-                    usingHtmlAudio = false;
-                    startMelodyLoop();
-                });
-            } else {
-                usingHtmlAudio = false;
-                startMelodyLoop();
-            }
+            // Gentle romantic pentatonic arpeggio notes (C major / A minor)
+            const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63];
+            let step = 0;
+            playRomanticNote(notes[0], 2.2);
+            melodyInterval = setInterval(() => {
+                step = (step + 1) % notes.length;
+                playRomanticNote(notes[step], 2.2);
+            }, 1300);
         }
 
-        function stopMusic() {
+        function stopAmbientMusic() {
             isPlaying = false;
-            updateMusicUI(false);
-            htmlAudio.pause();
-            if (melodyInterval) clearTimeout(melodyInterval);
+            clearInterval(melodyInterval);
+            document.getElementById('music-btn').classList.remove('music-playing');
+            document.getElementById('music-text').innerText = 'تشغيل الموسيقى';
         }
 
         function toggleMusic() {
-            if (isPlaying) {
-                stopMusic();
-            } else {
-                startMusic();
-            }
-        }
-
-        function updateMusicUI(playing) {
-            const btn = document.getElementById('music-btn');
-            const txt = document.getElementById('music-text');
-            if (playing) {
-                btn.classList.add('music-playing');
-                txt.textContent = 'Love Story ♪';
-            } else {
-                btn.classList.remove('music-playing');
-                txt.textContent = 'تشغيل الموسيقى';
-            }
+            if (isPlaying) stopAmbientMusic();
+            else startAmbientMusic();
         }
 
         /* ================= 2. OPEN INVITATION ================= */
         function openInvitation() {
             const overlay = document.getElementById('intro-overlay');
             overlay.classList.add('opened');
-            startMusic();
+            startAmbientMusic();
             setTimeout(() => {
                 overlay.style.display = 'none';
                 revealOnScroll();
@@ -993,17 +949,62 @@
             });
         }
 
-        /* ================= 6. SEND WISHES DIRECTLY TO WHATSAPP ================= */
+        /* ================= 6. GUESTBOOK & WHATSAPP ================= */
+        // رقم الواتساب الخاص بك (تم وضعه بصيغة دولية لمصر 20)
         const HOST_WHATSAPP = "201159155759";
 
-        function sendWhatsApp(e) {
+        function loadWishes() {
+            const saved = JSON.parse(localStorage.getItem('nesma_mahmoud_wishes') || '[]');
+            const list = document.getElementById('wishes-list');
+            saved.forEach(w => {
+                const div = document.createElement('div');
+                div.className = 'wish-bubble';
+                div.innerHTML = `
+                    <div class="wish-header">
+                        <span class="wish-author">${escapeHTML(w.name)}</span>
+                        <span class="wish-status">${escapeHTML(w.status)}</span>
+                    </div>
+                    <p class="wish-body">${escapeHTML(w.message)}</p>
+                `;
+                list.prepend(div);
+            });
+        }
+
+        function saveWish(e) {
             e.preventDefault();
             const name = document.getElementById('guest-name').value.trim();
             const status = document.getElementById('attendance-status').value;
             const message = document.getElementById('guest-message').value.trim();
 
+            if (!name || !message) return;
+
+            const saved = JSON.parse(localStorage.getItem('nesma_mahmoud_wishes') || '[]');
+            saved.push({ name, status, message });
+            localStorage.setItem('nesma_mahmoud_wishes', JSON.stringify(saved));
+
+            const list = document.getElementById('wishes-list');
+            const div = document.createElement('div');
+            div.className = 'wish-bubble';
+            div.innerHTML = `
+                <div class="wish-header">
+                    <span class="wish-author">${escapeHTML(name)}</span>
+                    <span class="wish-status">${escapeHTML(status)}</span>
+                </div>
+                <p class="wish-body">${escapeHTML(message)}</p>
+            `;
+            list.prepend(div);
+
+            document.getElementById('wish-form').reset();
+            showToast("تسلم إيدك! تم حفظ رسالتك الجميلة في دفتر الذكريات 💛");
+        }
+
+        function sendWhatsApp() {
+            const name = document.getElementById('guest-name').value.trim();
+            const status = document.getElementById('attendance-status').value;
+            const message = document.getElementById('guest-message').value.trim();
+
             if (!name || !message) {
-                showToast("من فضلك اكتب اسمك ورسالتك الأول ❤️");
+                showToast("من فضلك اكتب اسمك ورسالتك الأول عشان نبعتها واتساب ❤️");
                 return;
             }
 
@@ -1015,6 +1016,14 @@
             const waUrl = `https://wa.me/${HOST_WHATSAPP}?text=${text}`;
             window.open(waUrl, '_blank');
         }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+            }[tag]));
+        }
+
+        loadWishes();
 
         /* ================= 7. GOLD SPARKLES CANVAS ================= */
         const canvas = document.getElementById('particles-canvas');
